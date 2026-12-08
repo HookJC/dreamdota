@@ -275,3 +275,17 @@ __pycache__/
 # tools/
 
 .svn
+
+# ---- 构建自动生成（DreamDota / DreamWarcraft） ----
+# 安装包输出目录（各工程 post_build 拷入）
+LastBuildOutput/
+# 语言字符串打包产物（Build Tools/_GenerateString.py -> out/<语言ID>.bin）
+DreamWarcraft/Build Tools/out/
+# 版本号头文件（pre_build.cmd 调 SubWCRev.exe 生成）
+DreamWarcraft/SVN_info.h
+# 偏移表解析后的调试转储（GenerateOffsets 生成）
+DreamWarcraft/test.txt
+# 构建时被拷进 Library/lib 的静态库
+Library/lib/SimpleUI_D.lib
+# XML 文件的 md5 缓存（Build Tools/checkmod.py 生成）
+*.md5
