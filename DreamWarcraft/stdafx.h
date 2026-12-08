@@ -21,6 +21,9 @@
 #include <list>
 #include <cstdint>
 #include <vector>
+#include <string>
+#include <algorithm>
+#include <cstdio>
 #include <assert.h>
 #include <VMP.h>
 

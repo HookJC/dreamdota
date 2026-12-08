@@ -1,6 +1,9 @@
 #ifndef POINT_H_
 #define POINT_H_
 
+#include <iostream>
+#include <string>
+
 class Point {
 public:
 	float x;

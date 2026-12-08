@@ -1,6 +1,11 @@
 #ifndef INLINE_UTILS_H_INCLUDED
 #define INLINE_UTILS_H_INCLUDED
 
+#include <windows.h>
+#include <stdio.h>
+#include <string>
+#include <intrin.h>
+
 namespace InlineUtils {
 	inline void GetPathA(char* buffer, uint32_t buffer_size, const char* filename) {
 		GetCurrentDirectoryA(buffer_size, buffer);

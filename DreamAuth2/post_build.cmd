@@ -4,6 +4,7 @@ SET OUT_PATH=%3
 SET OUT_NAME=%4
 
 cd %ROOT_PATH%
+IF NOT EXIST "../LastBuildOutput/" mkdir "../LastBuildOutput/"
 
 copy %FILE_PATH% "../LastBuildOutput/%OUT_NAME%" /Y
 

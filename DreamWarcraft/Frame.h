@@ -1,8 +1,12 @@
 #ifndef FRAME_H_
 #define FRAME_H_
 
+#include <iostream>
+#include <string>
+
 #include "IUIObject.h"
 #include "UILayoutFrame.h"
+
 class UISimpleFrame;
 
 class Frame : public IUIObject

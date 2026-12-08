@@ -1,5 +1,33 @@
+
+#include "../DreamWarcraft/Tools.h"
+#include "MH.h"
 #include "ObjectHookManager.h"
 #include <VMP.h>
+
+#ifdef _DEBUG
+// MHModule 未链接 DreamWarcraft/Tools.cpp，这里给出本地实现，仅供调试输出使用
+namespace {
+	struct MHRTTITypeDescriptor { void* vfptr; void* spare; char name[1]; };
+	struct MHRTTICompleteObjectLocator {
+		DWORD signature;
+		DWORD offset;
+		DWORD cdOffset;
+		MHRTTITypeDescriptor* pTypeDescriptor;
+		DWORD pClassHierarchyDescriptor;
+	};
+}
+const char* RTTIClassNameGet(void* object) {
+	__try {
+		void** vtable = *reinterpret_cast<void***>(object);
+		void* locator = *reinterpret_cast<void**>(reinterpret_cast<uint32_t>(vtable) - 4);
+		MHRTTICompleteObjectLocator* p = reinterpret_cast<MHRTTICompleteObjectLocator*>(locator);
+		return reinterpret_cast<const char*>(reinterpret_cast<uint32_t>(p->pTypeDescriptor) + 0xC);
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER) {
+		return NULL;
+	}
+}
+#endif
 
 static ObjectHookManager* Manager = NULL;
 

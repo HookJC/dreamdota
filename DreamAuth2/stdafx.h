@@ -29,6 +29,10 @@
 #include <cstdint>
 #include <cstdlib>
 #include <vector>
+#include <string>
+#include <algorithm>
+#include <setjmp.h>
+#include <cstdio>
 #include <ctime>
 #include <assert.h>
 #include <VMP.h>
